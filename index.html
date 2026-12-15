@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead Capture + CRM Automation — Issam</title>
+<meta name="description" content="Interactive demo: capture a lead, score it hot/warm/cold, place it in a CRM pipeline and generate follow-up email and WhatsApp drafts automatically. Built by Issam, Shopify & AI automation specialist.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}:root{--bg:#0a0f0d;--card:#111915;--card2:#16211b;--green:#22c55e;--green2:#16a34a;--gold:#c9a227;--text:#f2f5f3;--muted:#9db3a8;--border:#22352b;--hot:#f97316;--warm:#eab308;--cold:#38bdf8}
+body{background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55;padding:20px}
+.wrap{max-width:1120px;margin:auto}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.logo{font-size:1.5rem;font-weight:800}.logo span{color:var(--green)}.badge{border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:.85rem}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin-bottom:8px}h1 em{color:var(--green);font-style:normal}.sub{color:var(--muted);max-width:760px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}.stat b{font-size:1.6rem;display:block}.stat small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 14px 34px #0008;margin-bottom:18px}
+h2{font-size:1.05rem;margin-bottom:12px}label{display:block;font-size:.83rem;color:var(--muted);margin:11px 0 5px}
+input,select,textarea{width:100%;background:#0c130f;border:1px solid var(--border);border-radius:10px;color:var(--text);padding:11px 12px;font-size:1rem;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{cursor:pointer;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem}
+.primary{background:var(--green);color:#04150a;width:100%;margin-top:16px}.primary:hover{background:#4ade80}.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}.ghost:hover{border-color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.step{border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;color:var(--muted);font-size:.85rem;transition:.3s}.step.on{border-color:var(--green);color:var(--text);background:#14532d33;transform:translateY(-2px)}
+.score{display:flex;align-items:center;gap:16px}.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:800;flex:none;border:6px solid var(--border)}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-weight:800;font-size:.8rem}.hot{background:#f9731622;color:var(--hot);border:1px solid var(--hot)}.warm{background:#eab30822;color:var(--warm);border:1px solid var(--warm)}.cold{background:#38bdf822;color:var(--cold);border:1px solid var(--cold)}
+.muted{color:var(--muted);font-size:.9rem}ul{margin:8px 0 0 18px;color:var(--muted);font-size:.9rem}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.col{background:#0c130f;border:1px solid var(--border);border-radius:12px;padding:10px;min-height:110px}.col h3{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.lead{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:9px;margin-bottom:8px;font-size:.85rem}.lead b{display:block}.lead button{padding:4px 10px;font-size:.75rem;margin-top:6px;background:var(--green);color:#04150a}
+pre{white-space:pre-wrap;background:#0c130f;border:1px solid var(--border);border-radius:12px;padding:14px;font-family:inherit;font-size:.92rem}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{background:transparent;color:var(--muted);border:1px solid var(--border);padding:8px 16px}.tabs button.on{background:var(--green);color:#04150a;border-color:var(--green)}
+footer{color:var(--muted);text-align:center;padding:24px;font-size:.9rem}footer a{color:var(--green)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.pipe{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.pipe{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><div class="logo">Issam<span>.</span></div><div class="badge">AI Automation Workflow Demo</div></header>
+<h1>Lead Capture + <em>CRM Automation</em></h1>
+<p class="sub">A visitor fills a form — the system scores the lead hot, warm or cold, drops it into the right CRM pipeline stage, and writes the follow-up email and WhatsApp message for you. No lead sits forgotten in an inbox.</p>
+
+<section class="stats" aria-label="Dashboard">
+<div class="stat"><b id="stTotal">0</b><small>Total leads</small></div>
+<div class="stat"><b id="stHot" style="color:var(--hot)">0</b><small>🔥 Hot</small></div>
+<div class="stat"><b id="stWarm" style="color:var(--warm)">0</b><small>Warm</small></div>
+<div class="stat"><b id="stCold" style="color:var(--cold)">0</b><small>Cold</small></div>
+<div class="stat"><b id="stValue">$0</b><small>Pipeline value</small></div>
+</section>
+
+<div class="grid">
+<section class="card"><h2>📥 1 · Capture a lead</h2>
+<label>Full name</label><input id="fName" value="Sara Ahmed">
+<div class="row"><div><label>Business / store</label><input id="fBiz" value="Sara Jewellery — Shopify store"></div>
+<div><label>Email or WhatsApp</label><input id="fContact" value="sara@example.com"></div></div>
+<label>What do they need?</label>
+<select id="fNeed"><option value="Shopify AI automation">Shopify AI automation</option><option value="Product listings + SEO">Product listings + SEO</option><option value="Arabic product descriptions">Arabic product descriptions</option><option value="Customer reply automation">Customer reply automation</option><option value="Just browsing / not sure yet">Just browsing / not sure yet</option></select>
+<div class="row"><div><label>Budget (USD)</label><input id="fBudget" type="number" min="0" value="180"></div>
+<div><label>Timeline</label><select id="fTime"><option value="now">Start now</option><option value="month">This month</option><option value="later">Later / exploring</option></select></div></div>
+<div class="row"><div><label>Source</label><select id="fSource"><option>Website form</option><option>Facebook group</option><option>LinkedIn</option><option>Fiverr</option><option>WhatsApp</option><option>Referral</option></select></div>
+<div><label>Store size</label><select id="fSize"><option value="growing">Growing store</option><option value="new">New store</option><option value="large">Large / established</option><option value="none">No store yet</option></select></div></div>
+<label>Message</label><textarea id="fMsg" rows="3">I need help automating order follow-ups and product descriptions for my store.</textarea>
+<button class="primary" id="btnRun">▶ Run automation</button>
+<div class="actions"><button class="ghost" id="btnSample">Add 3 sample leads</button><button class="ghost" id="btnCsv">⬇ Export CRM CSV</button><button class="ghost" id="btnClear">Clear</button></div>
+</section>
+
+<section class="card"><h2>🤖 2 · Automation result</h2>
+<div class="steps"><div class="step" id="s1">📥<br>Lead captured</div><div class="step" id="s2">🎯<br>Scored</div><div class="step" id="s3">🗂️<br>CRM stage set</div><div class="step" id="s4">💬<br>Follow-up ready</div></div>
+<div class="score"><div class="ring" id="ring">–</div><div><div id="verdict"><span class="muted">Run the automation to score this lead.</span></div><ul id="reasons"></ul></div></div>
+<h2 style="margin-top:20px">✉️ Follow-up drafts</h2>
+<div class="tabs"><button id="tabEmail" class="on">Email</button><button id="tabWa">WhatsApp</button></div>
+<pre id="draft">Your follow-up draft will appear here — personalised with the lead's name, need and budget.</pre>
+<div class="actions"><button class="ghost" id="btnCopy">Copy draft</button></div>
+</section>
+</div>
+
+<section class="card"><h2>🗂️ 3 · CRM pipeline <span class="muted">(click “Move →” as the deal progresses)</span></h2>
+<div class="pipe" id="pipe"></div></section>
+
+<footer>Built by Issam — Shopify, e-commerce & AI automation specialist · <a href="https://issamzedka.github.io/issam-services/">Portfolio</a> · <a href="https://www.fiverr.com/issam_zedka">Fiverr</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const STAGES=['New','Contacted','Qualified','Proposal','Won'];
+let leads=[],tab='email',last=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function scoreLead(l){let s=0,r=[];
+ if(l.budget>=150){s+=35;r.push('Budget $'+l.budget+' — ready to invest')}else if(l.budget>=75){s+=25;r.push('Budget $'+l.budget+' — mid-range')}else if(l.budget>=35){s+=15;r.push('Budget $'+l.budget+' — starter range')}else r.push('No clear budget yet');
+ if(l.time==='now'){s+=25;r.push('Wants to start now')}else if(l.time==='month'){s+=15;r.push('Timeline: this month')}else r.push('Timeline: just exploring');
+ if(l.need!=='Just browsing / not sure yet'){s+=20;r.push('Clear need: '+l.need)}else r.push('Need not defined yet');
+ if(l.size==='large'||l.size==='growing'){s+=10;r.push('Active store with real operations')}else if(l.size==='new'){s+=6;r.push('New store — needs setup help')}
+ if(/@|\+?\d{7,}/.test(l.contact)){s+=10;r.push('Reachable contact provided')}
+ s=Math.min(100,s);return{score:s,level:s>=70?'hot':s>=40?'warm':'cold',reasons:r}}
+function stageFor(level){return level==='hot'?'Qualified':level==='warm'?'Contacted':'New'}
+function drafts(l){const first=l.name.split(' ')[0]||'there';
+ const email=`Subject: Quick plan for ${l.biz}\n\nHi ${first},\n\nThanks for reaching out about ${l.need.toLowerCase()}. Based on your message, I can set up a practical workflow for ${l.biz} — starting with the highest-impact automation first, tested on a real order before anything goes live.\n\nWith a budget around $${l.budget}, the right starting package is clear, and I can begin ${l.time==='now'?'right away':'this month'}.\n\nWant me to send a short plan with exactly what's included?\n\nBest,\nIssam — Shopify & AI automation specialist\nPortfolio: https://issamzedka.github.io/issam-services/`;
+ const wa=`Hi ${first} 👋 Thanks for your message about ${l.need.toLowerCase()} for ${l.biz}. I can automate that workflow for you — tested first, then live. Budget $${l.budget} works for a strong start. Want a short plan of what's included? — Issam`;
+ return{email,wa}}
+function render(){const c={hot:0,warm:0,cold:0};let val=0;
+ leads.forEach(l=>{c[l.level]++;if(l.stage!=='Won')val+=l.budget});
+ $('stTotal').textContent=leads.length;$('stHot').textContent=c.hot;$('stWarm').textContent=c.warm;$('stCold').textContent=c.cold;$('stValue').textContent='$'+val.toLocaleString();
+ $('pipe').innerHTML=STAGES.map(st=>`<div class="col"><h3>${st} (${leads.filter(l=>l.stage===st).length})</h3>`+
+  leads.filter(l=>l.stage===st).map(l=>`<div class="lead"><b>${esc(l.name)}</b>${esc(l.biz)}<br><span class="pill ${l.level}">${l.level.toUpperCase()} ${l.score}</span> $${l.budget} · ${esc(l.source)}${st!=='Won'?`<br><button onclick="moveLead(${l.id})">Move →</button>`:''}</div>`).join('')+'</div>').join('')}
+window.moveLead=id=>{const l=leads.find(x=>x.id===id);const i=STAGES.indexOf(l.stage);if(i<STAGES.length-1)l.stage=STAGES[i+1];render()};
+function showDraft(){if(!last)return;$('draft').textContent=tab==='email'?last.d.email:last.d.wa;
+ $('tabEmail').classList.toggle('on',tab==='email');$('tabWa').classList.toggle('on',tab==='wa')}
+function addLead(l,animate){const sc=scoreLead(l);Object.assign(l,sc,{id:Date.now()+Math.random(),stage:stageFor(sc.level),d:drafts(l),date:new Date().toISOString().slice(0,10)});
+ leads.unshift(l);last=l;render();showDraft();
+ $('ring').textContent=sc.score;$('ring').style.borderColor=sc.level==='hot'?'var(--hot)':sc.level==='warm'?'var(--warm)':'var(--cold)';
+ $('verdict').innerHTML=`<span class="pill ${sc.level}">${sc.level.toUpperCase()} LEAD</span> <b>${esc(l.name)}</b><div class="muted">CRM stage: <b>${l.stage}</b> · Next action: ${sc.level==='hot'?'send proposal today':sc.level==='warm'?'follow up within 24h':'nurture with value content'}</div>`;
+ $('reasons').innerHTML=sc.reasons.map(r=>`<li>${esc(r)}</li>`).join('');
+ if(animate){['s1','s2','s3','s4'].forEach((id,i)=>{$(id).classList.remove('on');setTimeout(()=>{$(id).classList.add('on');if(navigator.vibrate)navigator.vibrate(20)},i*280)})}
+ return l}
+$('btnRun').onclick=()=>addLead({name:$('fName').value.trim()||'New lead',biz:$('fBiz').value.trim()||'Their business',contact:$('fContact').value.trim(),need:$('fNeed').value,budget:+$('fBudget').value||0,time:$('fTime').value,source:$('fSource').value,size:$('fSize').value,msg:$('fMsg').value.trim()},true);
+$('btnSample').onclick=()=>{[
+ {name:'Omar Khalil',biz:'Omar Fashion Store',contact:'omar@example.com',need:'Product listings + SEO',budget:60,time:'month',source:'Facebook group',size:'new',msg:'Need 100 listings optimized.'},
+ {name:'Lina Park',biz:'Lina Beauty',contact:'+971500000000',need:'Customer reply automation',budget:250,time:'now',source:'LinkedIn',size:'large',msg:'Support replies take hours daily.'},
+ {name:'Tom Reed',biz:'—',contact:'tom@example.com',need:'Just browsing / not sure yet',budget:0,time:'later',source:'Website form',size:'none',msg:'Thinking about starting a store.'}
+].forEach(l=>addLead(l,false))};
+$('tabEmail').onclick=()=>{tab='email';showDraft()};$('tabWa').onclick=()=>{tab='wa';showDraft()};
+$('btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').textContent);$('btnCopy').textContent='Copied ✓'}catch(e){$('btnCopy').textContent='Select & copy manually'}setTimeout(()=>$('btnCopy').textContent='Copy draft',1600)};
+$('btnCsv').onclick=()=>{const head='Date,Name,Business,Contact,Need,Budget USD,Timeline,Source,Score,Level,CRM Stage\n';
+ const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const rows=leads.map(l=>[l.date,l.name,l.biz,l.contact,l.need,l.budget,l.time,l.source,l.score,l.level,l.stage].map(q).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+head+rows],{type:'text/csv'}));a.download='crm-leads.csv';a.click();URL.revokeObjectURL(a.href)};
+$('btnClear').onclick=()=>{leads=[];last=null;render();$('ring').textContent='–';$('verdict').innerHTML='<span class="muted">Run the automation to score this lead.</span>';$('reasons').innerHTML='';$('draft').textContent='Your follow-up draft will appear here.'};
+render();
+</script></body></html>
