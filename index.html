@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lead Capture + CRM Automation — Issam</title>
 <meta name="description" content="Interactive demo: capture a lead, score it hot/warm/cold, place it in a CRM pipeline and generate follow-up email and WhatsApp drafts automatically. Built by Issam, Shopify & AI automation specialist.">
-<meta property="og:type" content="website"> <meta property="og:title" content="Lead Capture + CRM Automation — Issam"> <meta property="og:description" content="Interactive demo: capture a lead, score it hot/warm/cold, place it in a CRM pipeline and generate follow-up email and WhatsApp drafts automatically."> <meta property="og:url" content="https://issamzedka.github.io/lead-crm-automation/"> <meta property="og:image" content="https://issamzedka.github.io/lead-crm-automation/cover.jpg"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:image" content="https://issamzedka.github.io/lead-crm-automation/cover.jpg"> <style>
+<style>
 *{box-sizing:border-box;margin:0;padding:0}:root{--bg:#0a0f0d;--card:#111915;--card2:#16211b;--green:#22c55e;--green2:#16a34a;--gold:#c9a227;--text:#f2f5f3;--muted:#9db3a8;--border:#22352b;--hot:#f97316;--warm:#eab308;--cold:#38bdf8}
 body{background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55;padding:20px}
 .wrap{max-width:1120px;margin:auto}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -26,8 +26,29 @@ pre{white-space:pre-wrap;background:#0c130f;border:1px solid var(--border);borde
 footer{color:var(--muted);text-align:center;padding:24px;font-size:.9rem}footer a{color:var(--green)}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.pipe{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.row{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.pipe{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<header><div class="logo">Issam<span>.</span></div><div class="badge">AI Automation Workflow Demo</div></header>
+*{box-sizing:border-box}html,body{overflow-x:hidden}input,select,textarea{max-width:100%;width:100%}
+/* ZedKa language switcher */
+header{flex-wrap:wrap}
+.lang{display:inline-flex;min-width:0;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid var(--border,var(--line,#1e4630));border-radius:999px;padding:3px;background:rgba(13,31,21,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:var(--muted,#a9c4b2);font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2;width:auto;margin:0}
+.lang button:hover{color:var(--green,var(--accent,#2ee06f));transform:none}
+.lang button[aria-pressed="true"]{background:var(--green,var(--accent,#22c55e));color:#04140a}
+.lang button:focus-visible{outline:2px solid var(--gold,#f4c95d);outline-offset:2px}
+@media(max-width:540px){.lang button{padding:6px 8px;font-size:.85rem}}
+[dir="rtl"] .eyebrow,[dir="rtl"] .metric small,[dir="rtl"] .col h3{letter-spacing:0}
+[dir="rtl"] th,[dir="rtl"] td{text-align:right}
+[dir="rtl"] .invoice th:last-child,[dir="rtl"] .invoice td:last-child{text-align:left}
+[dir="rtl"] .totals{margin-left:0;margin-right:auto}
+[dir="rtl"] ul{margin:8px 18px 0 0;padding-right:20px;padding-left:0}
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{text-align:right}
+[dir="rtl"] input[type="number"]{direction:ltr;text-align:left}
+[dir="rtl"] .queue-item{text-align:right}
+[dir="rtl"] .queue-item .meta{text-align:left}
+[dir="rtl"] pre{text-align:right}
+[dir="rtl"] #out-sheet{direction:ltr;text-align:left}
+[dir="rtl"] .stat b,[dir="rtl"] .stat strong,[dir="rtl"] .kpi b,[dir="rtl"] .ring,[dir="rtl"] .logo{direction:ltr;unicode-bidi:embed}
+</style><meta property="og:image" content="https://issamzedka.github.io/lead-crm-automation/cover.jpg"></head><body><div class="wrap">
+<header><div class="logo">Issam<span>.</span></div><div class="badge">AI Automation Workflow Demo</div><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></header>
 <h1>Lead Capture + <em>CRM Automation</em></h1>
 <p class="sub">A visitor fills a form — the system scores the lead hot, warm or cold, drops it into the right CRM pipeline stage, and writes the follow-up email and WhatsApp message for you. No lead sits forgotten in an inbox.</p>
 
@@ -116,4 +137,118 @@ $('btnCsv').onclick=()=>{const head='Date,Name,Business,Contact,Need,Budget USD,
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+head+rows],{type:'text/csv'}));a.download='crm-leads.csv';a.click();URL.revokeObjectURL(a.href)};
 $('btnClear').onclick=()=>{leads=[];last=null;render();$('ring').textContent='–';$('verdict').innerHTML='<span class="muted">Run the automation to score this lead.</span>';$('reasons').innerHTML='';$('draft').textContent='Your follow-up draft will appear here.'};
 render();
-</script></body></html>
+</script>
+<script>
+/* ZedKa EN/FR/AR toggle: static + dynamically generated UI text.
+   Original English is kept per node/attribute, so EN restores it exactly. */
+(function(){
+"use strict";
+var I18N={"fr": {"AI Automation Workflow Demo": "Démo d'automatisation IA", "Lead Capture +": "Capture de leads +", "CRM Automation": "automatisation CRM", "A visitor fills a form — the system scores the lead hot, warm or cold, drops it into the right CRM pipeline stage, and writes the follow-up email and WhatsApp message for you. No lead sits forgotten in an inbox.": "Un visiteur remplit un formulaire : le système évalue le lead — chaud, tiède ou froid — le place à la bonne étape du pipeline CRM et rédige pour vous l'e-mail et le message WhatsApp de relance. Aucun lead ne reste oublié dans une boîte de réception.", "Dashboard": "Tableau de bord", "Total leads": "Total des leads", "🔥 Hot": "🔥 Chaud", "Warm": "Tiède", "Cold": "Froid", "Pipeline value": "Valeur du pipeline", "📥 1 · Capture a lead": "📥 1 · Capturer un lead", "Full name": "Nom complet", "Business / store": "Entreprise / boutique", "Email or WhatsApp": "E-mail ou WhatsApp", "What do they need?": "De quoi ont-ils besoin ?", "Shopify AI automation": "Automatisation IA pour Shopify", "Product listings + SEO": "Fiches produits + SEO", "Arabic product descriptions": "Descriptions de produits en arabe", "Customer reply automation": "Automatisation des réponses clients", "Just browsing / not sure yet": "Je regarde seulement / pas encore sûr", "Budget (USD)": "Budget (USD)", "Timeline": "Délai", "Start now": "Commencer maintenant", "This month": "Ce mois-ci", "Later / exploring": "Plus tard / en réflexion", "Source": "Source", "Website form": "Formulaire du site", "Facebook group": "Groupe Facebook", "Referral": "Recommandation", "Store size": "Taille de la boutique", "Growing store": "Boutique en croissance", "New store": "Nouvelle boutique", "Large / established": "Grande boutique établie", "No store yet": "Pas encore de boutique", "Message": "Message", "▶ Run automation": "▶ Lancer l'automatisation", "Add 3 sample leads": "Ajouter 3 leads d'exemple", "⬇ Export CRM CSV": "⬇ Exporter le CRM en CSV", "Clear": "Effacer", "🤖 2 · Automation result": "🤖 2 · Résultat de l'automatisation", "Lead captured": "Lead capturé", "Scored": "Évalué", "CRM stage set": "Étape CRM définie", "Follow-up ready": "Relance prête", "Run the automation to score this lead.": "Lancez l'automatisation pour évaluer ce lead.", "✉️ Follow-up drafts": "✉️ Brouillons de relance", "Email": "E-mail", "Your follow-up draft will appear here — personalised with the lead's name, need and budget.": "Votre brouillon de relance apparaîtra ici, personnalisé avec le nom, le besoin et le budget du lead.", "Your follow-up draft will appear here.": "Votre brouillon de relance apparaîtra ici.", "Copy draft": "Copier le brouillon", "Copied ✓": "Copié ✓", "Select & copy manually": "Sélectionnez et copiez manuellement", "🗂️ 3 · CRM pipeline": "🗂️ 3 · Pipeline CRM", "(click “Move →” as the deal progresses)": "(cliquez sur « Déplacer → » au fil de l'avancement)", "Built by Issam — Shopify, e-commerce & AI automation specialist ·": "Conçu par Issam — spécialiste Shopify, e-commerce et automatisation IA ·", "New": "Nouveau", "Contacted": "Contacté", "Qualified": "Qualifié", "Proposal": "Proposition", "Won": "Gagné", "Move →": "Déplacer →", "HOT LEAD": "LEAD CHAUD", "WARM LEAD": "LEAD TIÈDE", "COLD LEAD": "LEAD FROID", "CRM stage:": "Étape CRM :", "· Next action: send proposal today": "· Prochaine action : envoyer la proposition aujourd'hui", "· Next action: follow up within 24h": "· Prochaine action : relancer sous 24 h", "· Next action: nurture with value content": "· Prochaine action : entretenir avec du contenu utile", "No clear budget yet": "Pas encore de budget clair", "Wants to start now": "Veut commencer maintenant", "Timeline: this month": "Délai : ce mois-ci", "Timeline: just exploring": "Délai : en réflexion", "Need not defined yet": "Besoin pas encore défini", "Active store with real operations": "Boutique active avec une vraie activité", "New store — needs setup help": "Nouvelle boutique — besoin d'aide pour le lancement", "Reachable contact provided": "Coordonnées joignables fournies", "New lead": "Nouveau lead", "Their business": "Leur entreprise", "Portfolio": "Portfolio"}, "ar": {"AI Automation Workflow Demo": "عرض للأنظمة الذكية", "Lead Capture +": "التقاط العملاء المحتملين +", "CRM Automation": "وأنظمة CRM الذكية", "A visitor fills a form — the system scores the lead hot, warm or cold, drops it into the right CRM pipeline stage, and writes the follow-up email and WhatsApp message for you. No lead sits forgotten in an inbox.": "يملأ الزائر نموذجاً، فيقيّم النظام العميل المحتمل — ساخن أو دافئ أو بارد — ويضعه في المرحلة المناسبة من مسار CRM، ويكتب لك رسالة المتابعة عبر البريد الإلكتروني وواتساب. لن يبقى أي عميل محتمل منسياً في صندوق الوارد.", "Dashboard": "لوحة المعلومات", "Total leads": "مجموع العملاء المحتملين", "🔥 Hot": "🔥 ساخن", "Warm": "دافئ", "Cold": "بارد", "Pipeline value": "قيمة المسار", "📥 1 · Capture a lead": "📥 1 · التقاط عميل محتمل", "Full name": "الاسم الكامل", "Business / store": "الشركة / المتجر", "Email or WhatsApp": "البريد الإلكتروني أو واتساب", "What do they need?": "ما الذي يحتاجونه؟", "Shopify AI automation": "أنظمة Shopify الذكية", "Product listings + SEO": "قوائم المنتجات + تحسين محركات البحث (SEO)", "Arabic product descriptions": "أوصاف المنتجات بالعربية", "Customer reply automation": "الرد التلقائي على العملاء", "Just browsing / not sure yet": "أتصفح فقط / لم أقرر بعد", "Budget (USD)": "الميزانية (بالدولار)", "Timeline": "الإطار الزمني", "Start now": "البدء الآن", "This month": "هذا الشهر", "Later / exploring": "لاحقاً / ما زلت أستكشف", "Source": "المصدر", "Website form": "نموذج الموقع", "Facebook group": "مجموعة فيسبوك", "Referral": "توصية", "Store size": "حجم المتجر", "Growing store": "متجر في نمو", "New store": "متجر جديد", "Large / established": "متجر كبير وراسخ", "No store yet": "لا يوجد متجر بعد", "Message": "الرسالة", "▶ Run automation": "▶ تشغيل النظام", "Add 3 sample leads": "إضافة 3 عملاء محتملين تجريبيين", "⬇ Export CRM CSV": "⬇ تصدير CRM بصيغة CSV", "Clear": "مسح", "🤖 2 · Automation result": "🤖 2 · نتيجة التشغيل التلقائي", "Lead captured": "تم التقاط العميل المحتمل", "Scored": "تم التقييم", "CRM stage set": "تم تحديد مرحلة CRM", "Follow-up ready": "رسالة المتابعة جاهزة", "Run the automation to score this lead.": "شغّل النظام لتقييم هذا العميل المحتمل.", "✉️ Follow-up drafts": "✉️ مسودات رسائل المتابعة", "Email": "البريد الإلكتروني", "Your follow-up draft will appear here — personalised with the lead's name, need and budget.": "ستظهر مسودة رسالة المتابعة هنا، مخصصة باسم العميل المحتمل واحتياجه وميزانيته.", "Your follow-up draft will appear here.": "ستظهر مسودة رسالة المتابعة هنا.", "Copy draft": "نسخ المسودة", "Copied ✓": "تم النسخ ✓", "Select & copy manually": "حدّد النص وانسخه يدوياً", "🗂️ 3 · CRM pipeline": "🗂️ 3 · مسار CRM", "(click “Move →” as the deal progresses)": "(اضغط «نقل ←» مع تقدّم الصفقة)", "Built by Issam — Shopify, e-commerce & AI automation specialist ·": "من إعداد Issam — متخصص في Shopify والتجارة الإلكترونية والأنظمة الذكية ·", "New": "جديد", "Contacted": "تم التواصل", "Qualified": "مؤهل", "Proposal": "تقديم العرض", "Won": "صفقة رابحة", "Move →": "نقل ←", "HOT LEAD": "عميل محتمل ساخن", "WARM LEAD": "عميل محتمل دافئ", "COLD LEAD": "عميل محتمل بارد", "CRM stage:": "مرحلة CRM:", "· Next action: send proposal today": "· الخطوة التالية: إرسال العرض اليوم", "· Next action: follow up within 24h": "· الخطوة التالية: المتابعة خلال 24 ساعة", "· Next action: nurture with value content": "· الخطوة التالية: تنمية العلاقة بمحتوى مفيد", "No clear budget yet": "لا توجد ميزانية واضحة بعد", "Wants to start now": "يريد البدء الآن", "Timeline: this month": "الإطار الزمني: هذا الشهر", "Timeline: just exploring": "الإطار الزمني: ما زال يستكشف", "Need not defined yet": "الاحتياج غير محدد بعد", "Active store with real operations": "متجر نشط بعمليات حقيقية", "New store — needs setup help": "متجر جديد — يحتاج مساعدة في الإعداد", "Reachable contact provided": "قدّم وسيلة تواصل يمكن الوصول إليه عبرها", "New lead": "عميل محتمل جديد", "Their business": "شركتهم", "Portfolio": "معرض الأعمال"}},PATTERNS={"fr": [["^New \\((\\d+)\\)$", "", "Nouveau ($1)"], ["^Contacted \\((\\d+)\\)$", "", "Contacté ($1)"], ["^Qualified \\((\\d+)\\)$", "", "Qualifié ($1)"], ["^Proposal \\((\\d+)\\)$", "", "Proposition ($1)"], ["^Won \\((\\d+)\\)$", "", "Gagné ($1)"], ["^HOT (\\d+)$", "", "CHAUD $1"], ["^WARM (\\d+)$", "", "TIÈDE $1"], ["^COLD (\\d+)$", "", "FROID $1"], ["Budget \\$([\\d.]+) — ready to invest", "", "Budget de $1 $ — prêt à investir"], ["Budget \\$([\\d.]+) — mid-range", "", "Budget de $1 $ — gamme moyenne"], ["Budget \\$([\\d.]+) — starter range", "", "Budget de $1 $ — pour démarrer"], ["^Clear need: ", "", "Besoin clair : "], ["shopify ai automation", "gi", "l'automatisation IA pour Shopify"], ["product listings \\+ seo", "gi", "les fiches produits + SEO"], ["arabic product descriptions", "gi", "les descriptions de produits en arabe"], ["customer reply automation", "gi", "l'automatisation des réponses clients"], ["just browsing / not sure yet", "gi", "votre projet"], ["Shopify AI automation", "g", "Automatisation IA pour Shopify"], ["Product listings \\+ SEO", "g", "Fiches produits + SEO"], ["Arabic product descriptions", "g", "Descriptions de produits en arabe"], ["Customer reply automation", "g", "Automatisation des réponses clients"], ["Just browsing / not sure yet", "g", "Je regarde seulement / pas encore sûr"], ["· Website form", "g", "· Formulaire du site"], ["· Facebook group", "g", "· Groupe Facebook"], ["· Referral", "g", "· Recommandation"], ["^Subject: Quick plan for ", "m", "Objet : Un plan rapide pour "], ["^Hi ([^,👋]+),", "m", "Bonjour $1,"], ["^Hi ([^👋]+) 👋 Thanks for your message about ", "m", "Bonjour $1 👋 Merci pour votre message au sujet de "], ["Thanks for reaching out about ", "", "Merci pour votre message au sujet de "], ["\\. Based on your message, I can set up a practical workflow for ", "", ". D'après ce que vous m'avez écrit, je peux mettre en place un flux de travail concret pour "], [" — starting with the highest-impact automation first, tested on a real order before anything goes live\\.", "", " — en commençant par l'automatisation à plus fort impact, testée sur une vraie commande avant toute mise en ligne."], ["With a budget around \\$([\\d.]+), the right starting package is clear, and I can begin right away\\.", "", "Avec un budget d'environ $1 $, le pack de départ adapté est clair, et je peux commencer dès maintenant."], ["With a budget around \\$([\\d.]+), the right starting package is clear, and I can begin this month\\.", "", "Avec un budget d'environ $1 $, le pack de départ adapté est clair, et je peux commencer ce mois-ci."], ["Want me to send a short plan with exactly what's included\\?", "", "Souhaitez-vous que je vous envoie un plan court détaillant exactement ce qui est inclus ?"], ["^Best,", "m", "Cordialement,"], ["^Portfolio: ", "m", "Portfolio : "], ["Issam — Shopify & AI automation specialist", "", "Issam — spécialiste Shopify et automatisation IA"], [" for (.+)\\. I can automate that workflow for you — tested first, then live\\. Budget \\$([\\d.]+) works for a strong start\\. Want a short plan of what's included\\? — Issam", "", " pour $1. Je peux automatiser ce flux pour vous — testé d'abord, puis mis en ligne. Un budget de $2 $ convient pour un bon départ. Souhaitez-vous un plan court de ce qui est inclus ? — Issam"]], "ar": [["^New \\((\\d+)\\)$", "", "جديد ($1)"], ["^Contacted \\((\\d+)\\)$", "", "تم التواصل ($1)"], ["^Qualified \\((\\d+)\\)$", "", "مؤهل ($1)"], ["^Proposal \\((\\d+)\\)$", "", "تقديم العرض ($1)"], ["^Won \\((\\d+)\\)$", "", "صفقة رابحة ($1)"], ["^HOT (\\d+)$", "", "ساخن $1"], ["^WARM (\\d+)$", "", "دافئ $1"], ["^COLD (\\d+)$", "", "بارد $1"], ["Budget \\$([\\d.]+) — ready to invest", "", "ميزانية $1 دولار — جاهز للاستثمار"], ["Budget \\$([\\d.]+) — mid-range", "", "ميزانية $1 دولار — متوسطة"], ["Budget \\$([\\d.]+) — starter range", "", "ميزانية $1 دولار — مناسبة للبداية"], ["^Clear need: ", "", "احتياج واضح: "], ["shopify ai automation", "gi", "أنظمة Shopify الذكية"], ["product listings \\+ seo", "gi", "قوائم المنتجات وتحسين محركات البحث (SEO)"], ["arabic product descriptions", "gi", "أوصاف المنتجات بالعربية"], ["customer reply automation", "gi", "الرد التلقائي على العملاء"], ["just browsing / not sure yet", "gi", "مشروعك"], ["Shopify AI automation", "g", "أنظمة Shopify الذكية"], ["Product listings \\+ SEO", "g", "قوائم المنتجات + تحسين محركات البحث (SEO)"], ["Arabic product descriptions", "g", "أوصاف المنتجات بالعربية"], ["Customer reply automation", "g", "الرد التلقائي على العملاء"], ["Just browsing / not sure yet", "g", "أتصفح فقط / لم أقرر بعد"], ["· Website form", "g", "· نموذج الموقع"], ["· Facebook group", "g", "· مجموعة فيسبوك"], ["· Referral", "g", "· توصية"], ["^Subject: Quick plan for ", "m", "الموضوع: خطة سريعة لـ "], ["^Hi ([^,👋]+),", "m", "مرحباً $1،"], ["^Hi ([^👋]+) 👋 Thanks for your message about ", "m", "مرحباً $1 👋 شكراً لرسالتك بخصوص "], ["Thanks for reaching out about ", "", "شكراً لتواصلك بخصوص "], ["\\. Based on your message, I can set up a practical workflow for ", "", ". بناءً على رسالتك، يمكنني إعداد سير عمل عملي لـ "], [" — starting with the highest-impact automation first, tested on a real order before anything goes live\\.", "", " — بدءاً بالحل التلقائي ذي الأثر الأكبر، مع اختباره على طلب حقيقي قبل أي إطلاق."], ["With a budget around \\$([\\d.]+), the right starting package is clear, and I can begin right away\\.", "", "بميزانية تقارب $1 دولار، باقة البداية المناسبة واضحة، ويمكنني البدء فوراً."], ["With a budget around \\$([\\d.]+), the right starting package is clear, and I can begin this month\\.", "", "بميزانية تقارب $1 دولار، باقة البداية المناسبة واضحة، ويمكنني البدء هذا الشهر."], ["Want me to send a short plan with exactly what's included\\?", "", "هل تريد أن أرسل لك خطة قصيرة توضح بالضبط ما هو مشمول؟"], ["^Best,", "m", "مع أطيب التحيات،"], ["^Portfolio: ", "m", "معرض الأعمال: "], ["Issam — Shopify & AI automation specialist", "", "Issam — متخصص في Shopify والأنظمة الذكية"], [" for (.+)\\. I can automate that workflow for you — tested first, then live\\. Budget \\$([\\d.]+) works for a strong start\\. Want a short plan of what's included\\? — Issam", "", " لـ $1. يمكنني تشغيل سير العمل هذا تلقائياً لك — نختبره أولاً ثم نطلقه. ميزانية $2 دولار مناسبة لبداية قوية. هل تريد خطة قصيرة بما هو مشمول؟ — Issam"]]},META={"en": {"title": "Lead Capture + CRM Automation — Issam", "langLabel": "Language", "desc": "Interactive demo: capture a lead, score it hot/warm/cold, place it in a CRM pipeline and generate follow-up email and WhatsApp drafts automatically. Built by Issam, Shopify & AI automation specialist."}, "fr": {"title": "Capture de leads + automatisation CRM — Issam", "langLabel": "Langue", "desc": "Démo interactive : capturez un lead, évaluez-le chaud/tiède/froid, placez-le dans un pipeline CRM et générez automatiquement les brouillons de relance e-mail et WhatsApp. Conçu par Issam, spécialiste Shopify et automatisation IA."}, "ar": {"title": "التقاط العملاء المحتملين + أنظمة CRM الذكية — Issam", "langLabel": "اللغة", "desc": "عرض تفاعلي: التقط عميلاً محتملاً وقيّمه ساخناً أو دافئاً أو بارداً، وضعه في مسار CRM، وأنشئ تلقائياً مسودات متابعة عبر البريد الإلكتروني وواتساب. من إعداد Issam، متخصص Shopify والأنظمة الذكية."}},EXCLUDE="";
+var cur="en",tracked=[],attrTracked=[],btns=[].slice.call(document.querySelectorAll(".lang button[data-lang]"));
+/* Options without a value attribute would otherwise change value when their
+   label is translated, which could alter demo logic (e.g. channel scoring).
+   Pin each such option's value to its original English label first. */
+[].slice.call(document.querySelectorAll("option")).forEach(function(o){
+  if(!o.hasAttribute("value"))o.setAttribute("value",o.textContent.trim());});
+function excluded(el){
+  return !el||!!el.closest("script,style,textarea,.lang"+(EXCLUDE?","+EXCLUDE:""));}
+function translate(s,l){
+  if(l==="en"||!s||!s.trim())return s;
+  var dict=I18N[l]||{},trim=s.trim(),key=trim.replace(/\s+/g," ");
+  if(Object.prototype.hasOwnProperty.call(dict,trim)||Object.prototype.hasOwnProperty.call(dict,key)){
+    var v=Object.prototype.hasOwnProperty.call(dict,trim)?dict[trim]:dict[key];
+    return s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0];}
+  var out=s,pats=PATTERNS[l]||[];
+  for(var i=0;i<pats.length;i++){out=out.replace(new RegExp(pats[i][0],pats[i][1]||"g"),pats[i][2]);}
+  return out;}
+function revOrig(s){
+  /* If the app restores a label it read while translated (e.g. copy buttons),
+     map the translated value back to its English original. */
+  if(cur==="en")return s;
+  var dict=I18N[cur]||{},trim=s.trim();
+  for(var k in dict)if(dict[k]===trim)
+    return s.match(/^\s*/)[0]+k+s.match(/\s*$/)[0];
+  return s;}
+function trackText(n){
+  for(var i=0;i<tracked.length;i++)if(tracked[i].n===n)return tracked[i];
+  var it={n:n,orig:revOrig(n.nodeValue),applied:n.nodeValue};tracked.push(it);return it;}
+function collectText(root){
+  if(root.nodeType===3){if(root.nodeValue.trim()&&!excluded(root.parentElement))trackText(root);return;}
+  if(root.nodeType!==1||excluded(root))return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    return (n.nodeValue.trim()&&!excluded(n.parentElement))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  while(w.nextNode())trackText(w.currentNode);}
+var ATTRS=["placeholder","aria-label","title","alt"];
+function collectAttrs(root){
+  var els=[];
+  if(root.nodeType===1){els.push(root);
+    [].slice.call(root.querySelectorAll("[placeholder],[aria-label],[title],[alt]")).forEach(function(e){els.push(e);});}
+  els.forEach(function(el){
+    if(excluded(el))return;
+    ATTRS.forEach(function(a){
+      if(!el.hasAttribute(a))return;
+      for(var i=0;i<attrTracked.length;i++)
+        if(attrTracked[i].el===el&&attrTracked[i].a===a)return;
+      attrTracked.push({el:el,a:a,orig:el.getAttribute(a),applied:el.getAttribute(a)});});});}
+function apply(){
+  tracked=tracked.filter(function(it){return it.n.isConnected;});
+  tracked.forEach(function(it){
+    var v=translate(it.orig,cur);
+    if(it.n.nodeValue!==v)it.n.nodeValue=v;
+    it.applied=v;});
+  attrTracked=attrTracked.filter(function(it){return it.el.isConnected;});
+  attrTracked.forEach(function(it){
+    var v=translate(it.orig,cur);
+    if(it.el.getAttribute(it.a)!==v)it.el.setAttribute(it.a,v);
+    it.applied=v;});}
+var observer=new MutationObserver(function(muts){
+  observer.disconnect();
+  muts.forEach(function(m){
+    if(m.type==="characterData"){
+      var n=m.target;
+      if(!n.nodeValue.trim()||excluded(n.parentElement))return;
+      var it=trackText(n);
+      if(n.nodeValue!==it.applied)it.orig=revOrig(n.nodeValue);
+    }else if(m.type==="attributes"){
+      var el=m.target;
+      if(excluded(el)||ATTRS.indexOf(m.attributeName)<0)return;
+      collectAttrs(el);
+      attrTracked.forEach(function(it){
+        if(it.el===el&&it.a===m.attributeName&&el.getAttribute(it.a)!==it.applied)
+          it.orig=el.getAttribute(it.a);});
+    }else{
+      [].slice.call(m.addedNodes).forEach(function(node){collectText(node);collectAttrs(node);});
+    }});
+  apply();observe();});
+function observe(){
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true,
+    attributes:true,attributeFilter:ATTRS});}
+function setLang(l,fromClick){
+  if(["en","fr","ar"].indexOf(l)<0)l="en";
+  cur=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+  observer.disconnect();apply();observe();
+  var m=META[l];
+  if(m){document.title=m.title;
+    var md=document.querySelector('meta[name="description"]');
+    if(md)md.setAttribute("content",m.desc);
+    var sw=document.querySelector(".lang");
+    if(sw)sw.setAttribute("aria-label",m.langLabel);}
+  btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false");});
+  try{localStorage.setItem("zedkaLang",l);}catch(e){}
+  if(fromClick){try{var u=new URL(location.href);u.searchParams.set("lang",l);
+    history.replaceState(null,"",u);}catch(e){}}}
+btns.forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang,true);});});
+/* Translate known alert() messages too, without touching their logic. */
+var nativeAlert=window.alert;
+window.alert=function(msg){nativeAlert.call(window,translate(String(msg),cur));};
+collectText(document.body);collectAttrs(document.body);
+var start="en";
+try{var q=new URLSearchParams(location.search).get("lang");
+  start=q||localStorage.getItem("zedkaLang")||"en";}catch(e){}
+setLang(start,false);
+observe();
+})();
+</script>
+</body></html>
